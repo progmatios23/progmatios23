@@ -1,138 +1,92 @@
-```text
-                                                 [RING-0]
-                                                 .---.
-                                                 |CPU|--> [PML4]
-                                                 '---'      |
-                                                            v
-   ____  ____   ___   ____ __  __    _  _____ ___   [PHYS_ADDR]
-  |  _ \|  _ \ / _ \ / ___|  \/  |  / \|_   _|_ _|      |
-  | |_) | |_) | | | | |  _| |\/| | / _ \ | |  | |       v
-  |  __/|  _ <| |_| | |_| | |  | |/ ___ \| |  | |   [PAGE_FAULT: 0]
-  |_|   |_| \_\___/ \____|_|  |_/_/   \_\_| |___|   [CR3: LOADED]
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./imgs/banner-dark.svg">
+  <img src="./imgs/banner-light.svg" alt="progmatios23 — sites, automações e integrações" width="100%">
+</picture>
 
- .-----------------------------------------------------------------------------.
- | (x) (-) (+)                     ~/kernel_space.sys                          |
- |-----------------------------------------------------------------------------|
- |                                                                             |
- | Systems & Low-Level Software Engineer from Brazil.                          |
- |                                                                             |
- | Focus: Windows Kernel Drivers (WDM / KMDF), x64 Virtual Memory,             |
- | PTE Manipulation, Hypervisor Interfaces, Process Internals, Reverse         |
- | Engineering, and High-Throughput Native Systems in C, C++ and Rust.         |
- |                                                                             |
- | Delivery: kernel/RE work and also web, integrations and automation.         |
- |                                                                             |
- | "Ring 0 over Ring 3. Native performance over abstractions."                 |
- | -@progmatios23                                                              |
- |                                                                             |
- '-----------------------------------------------------------------------------'
-```
+Sites, automações e integrações para quem precisa parar de copiar dado entre painel, planilha e WhatsApp. Entrego com checklist de teste e um README que separa o que roda com mock do que exige token real.
 
-<p><img src="./imgs/headings/stack.svg" alt="01 Stack" width="180" height="44"></p>
+<img src="./imgs/divider.svg" alt="" width="100%">
 
-<p>
-  <img src="./imgs/icons/lang-c.svg" alt="C" title="C" width="60" height="60"
-  ><img src="./imgs/icons/lang-cpp.svg" alt="C++" title="C++" width="60" height="60"
-  ><img src="./imgs/icons/lang-rust.svg" alt="Rust" title="Rust" width="60" height="60"
-  ><img src="./imgs/icons/lang-asm.svg" alt="ASM" title="x86_64 ASM" width="60" height="60"
-  ><img src="./imgs/icons/lang-kernel.svg" alt="Ring 0 Kernel" title="Windows Kernel" width="60" height="60"
-  ><img src="./imgs/icons/lang-re.svg" alt="Reverse Engineering" title="Reverse Engineering" width="60" height="60"
-  ><img src="./imgs/icons/lang-linux.svg" alt="Linux" title="Linux POSIX" width="60" height="60"
-  ><img src="./imgs/icons/lang-python.svg" alt="Python" title="Python Tooling" width="60" height="60">
-</p>
+## O que entrego
 
-<p><img src="./imgs/headings/projects.svg" alt="02 Repositories" width="240" height="44"></p>
+**Sites e landing pages** — HTML/CSS/JS sem framework quando a página não pede CMS, formulário com validação, SEO on-page e deploy estático. Confiro em 360 px e 1440 px, navegação por teclado e contraste AA.
 
-| Repository | Domain | Language | Architecture & Features |
-| :--- | :--- | :--- | :--- |
-| **[NEWKM](https://github.com/progmatios23/NEWKM)** | Windows Kernel Driver | `C++` / `C` | WDM, manual mapping via kdmapper, PTE manipulation, CR3 traversal, synthetic call stack spoofing |
-| **[street-decrepytor](https://github.com/progmatios23/street-decrepytor)** | Reverse Engineering Suite | `Rust` / `Python` | Native Rust debugger engine, process memory dumper, Unicorn engine emulation, binary disassembly |
-| **[lfi-traversal-lab](https://github.com/progmatios23/lfi-traversal-lab)** | Systems Security Research | `Python` | Path traversal research, null-byte truncation breakdown, WAF evasion normalization, canonicalization defense |
-| **[oh-my-pi-rs](https://github.com/progmatios23/oh-my-pi-rs)** | Native Systems Rework | `Rust` | Single static binary architecture, zero-Node runtime, minimal memory footprint |
-| **[Street-decryter](https://github.com/progmatios23/Street-decryter)** | Disassembler & Debugger | `C++` | IDA-style listing, x64dbg-style engine, PE/ELF/Mach-O parsers, built-in MCP server |
+**Automação e integrações** — sync de preço e estoque, webhook assinado, bot de WhatsApp ou Telegram e fluxo n8n. CLI com log e `--dry-run` quando o dado é sensível; teste com mock, sem token.
 
-<p><img src="./imgs/headings/kernel.svg" alt="03 Kernel / Internals" width="280" height="44"></p>
+**APIs e painéis internos** — FastAPI, banco, contrato OpenAPI e painel para ver o que rodou. Entrego com log de execução e checklist do que foi testado.
 
-* **Kernel & Driver Development**
-  * Windows Kernel Architecture (WDM / KMDF), manual mapping via vulnerable signed drivers (kdmapper).
-  * x64 Virtual Memory Translation: Page Table Entry (PTE) modifications, CR3 directory base walking, direct physical RAM access.
-  * Synthetic Call Stack Spoofing: evading kernel stack walking heuristics and anti-cheat thread inspection.
-  * Driver Signature Enforcement (DSE) bypasses and kernel object manipulation (DKOM).
+<img src="./imgs/divider.svg" alt="" width="100%">
 
-* **Reverse Engineering & Binary Analysis**
-  * Dynamic debugging, static disassembly, and decompilation (IDA Pro, x64dbg, Ghidra).
-  * Binary formats: PE32/PE32+, ELF64, Mach-O, section headers, relocations, export/import directory parsing.
-  * Hooking methodologies: IAT/EAT patching, inline detours, hardware breakpoint routing, memory page guarding (`PAGE_GUARD`).
+## Projetos em destaque
 
-* **High-Throughput Systems Software**
-  * Performance engineering in modern Rust and C++20 with zero-allocation models.
-  * Network transport, socket multiplexing, and TLS fingerprint replication (BoringSSL, JA3/JA4).
+Seis repositórios públicos com CI verde. A suíte roda com `pytest` sem token, com OAuth2 e HMAC mockados.
 
-<p><img src="./imgs/headings/freelance.svg" alt="04 Freelance" width="240" height="44"></p>
+**[booking-platform](https://github.com/progmatios23/booking-platform)** [![CI](https://github.com/progmatios23/booking-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/progmatios23/booking-platform/actions/workflows/ci.yml)
+Conflito de horário resolvido no SQL, fuso IANA, Google Calendar por OAuth2 opcional e feed ICS quando não há credencial.
+`Python · FastAPI · SQLite` — 71 testes
 
-Além de kernel e engenharia reversa, atendo demanda de web e automação: landing
-page que precisa converter, site institucional, painel interno e integração entre
-sistemas que hoje são copiados à mão.
+**[integration-shopee](https://github.com/progmatios23/integration-shopee)** [![CI](https://github.com/progmatios23/integration-shopee/actions/workflows/ci.yml/badge.svg)](https://github.com/progmatios23/integration-shopee/actions/workflows/ci.yml)
+Assinatura HMAC na ordem oficial da API v2, refresh do access token que vence em 4 horas e sync de preço/estoque por SKU com push de pedido deduplicado.
+`Python · FastAPI · httpx · respx` — 73 testes
 
-**O que entrego**
+**[chatbot-whatsapp-cloud](https://github.com/progmatios23/chatbot-whatsapp-cloud)** [![CI](https://github.com/progmatios23/chatbot-whatsapp-cloud/actions/workflows/ci.yml/badge.svg)](https://github.com/progmatios23/chatbot-whatsapp-cloud/actions/workflows/ci.yml)
+`hub.challenge`, HMAC do corpo bruto, roteador de mensagens e fila em disco com retry: o evento não se perde quando o envio falha.
+`Python · FastAPI · WhatsApp Cloud API` — 26 testes
 
-| Frente | Entrega | Como verifico |
-| :--- | :--- | :--- |
-| Sites e landing pages | HTML/CSS responsivo, formulário com validação, SEO on-page, deploy estático | 360 px e 1440 px, navegação por teclado, Lighthouse |
-| Automação | CLI ou script que substitui a planilha manual, com log e `--dry-run` | execução em cópia dos dados, diff antes/depois |
-| Integrações | OAuth2, webhook assinado, fila com retry, WhatsApp, Telegram, Google Sheets | `pytest` com mock: a suíte roda sem token |
-| APIs e painéis | FastAPI, banco, endpoints documentados, painel de operação | contrato OpenAPI e teste de carga curto |
+**[integration-mercado-livre](https://github.com/progmatios23/integration-mercado-livre)** [![CI](https://github.com/progmatios23/integration-mercado-livre/actions/workflows/ci.yml/badge.svg)](https://github.com/progmatios23/integration-mercado-livre/actions/workflows/ci.yml)
+OAuth2 code + refresh, resolução SKU → anúncio, escrita de preço e estoque e webhook que relê o item antes de aplicar no catálogo local.
+`Python · FastAPI · httpx · respx` — 26 testes
 
-**Integrações com código público**
+**[automation-n8n-flows](https://github.com/progmatios23/automation-n8n-flows)** [![CI](https://github.com/progmatios23/automation-n8n-flows/actions/workflows/ci.yml/badge.svg)](https://github.com/progmatios23/automation-n8n-flows/actions/workflows/ci.yml)
+Três workflows importáveis sem credencial embutida e um validador que barra nó órfão, webhook sem `path` e expressão quebrada antes do import.
+`n8n · Python · Google Sheets/Slack` — 80 testes
 
-| Repositório | Integração | O que está implementado |
-| :--- | :--- | :--- |
-| **[integration-mercado-livre](https://github.com/progmatios23/integration-mercado-livre)** | Mercado Livre | OAuth2 code + refresh, sync de preço/estoque por SKU, webhook FastAPI, 26 testes com `respx` |
-| **[integration-shopee](https://github.com/progmatios23/integration-shopee)** | Shopee Open Platform | assinatura HMAC da API v2, refresh de access token em 4h, preço/estoque por SKU, push de pedido com deduplicação, 73 testes |
-| **[chatbot-whatsapp-cloud](https://github.com/progmatios23/chatbot-whatsapp-cloud)** | WhatsApp Cloud API | `hub.challenge`, HMAC do corpo bruto, roteador de mensagens, fila JSONL com retry, 26 testes |
-| **[integration-telegram-sheets](https://github.com/progmatios23/integration-telegram-sheets)** | Telegram + Google Sheets | bot em polling ou webhook, parsing de pedido, append via service account, 36 testes |
-| **[automation-n8n-flows](https://github.com/progmatios23/automation-n8n-flows)** | n8n + WhatsApp/Sheets/CRM | três workflows importáveis (lead, pedido pago, relatório diário), validador que barra nó órfão e credencial embutida, 80 testes |
-| **[booking-platform](https://github.com/progmatios23/booking-platform)** | Agenda + Google Calendar | grade de slots por fuso, conflito em SQL atômico, cancelamento, OAuth2 com mock, ICS RFC 5545, 71 testes |
-| **[webhook-toolkit](https://github.com/progmatios23/webhook-toolkit)** | Base para qualquer webhook | HMAC SHA-256, janela de tempo, idempotência SQLite, backoff, helpers FastAPI/Flask, 43 testes |
+**[webhook-toolkit](https://github.com/progmatios23/webhook-toolkit)** [![CI](https://github.com/progmatios23/webhook-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/progmatios23/webhook-toolkit/actions/workflows/ci.yml)
+HMAC SHA-256, janela contra replay, idempotência em SQLite e retry com backoff. É a base que uso nos outros webhooks, sem dependência de framework.
+`Python · SQLite` — 43 testes
 
-Nestes sete repositórios o `pytest` roda sem credencial: HMAC, OAuth2, refresh de
-token e webhook estão implementados com mock e cada README diz qual parte exige
-token real para funcionar.
+### Demos para abrir no celular
 
-**Demos de web**
+- **[Landing page: Clínica Horizonte](https://progmatios23.github.io/demo-landing-clinica/)**. Formulário validado com máscara de WhatsApp, FAQ e layout de 360 px a 1440 px.
+- **[Site institucional: Ferraz Arquitetura](https://progmatios23.github.io/demo-site-institucional/)**. Tema claro/escuro persistido, menu mobile acessível e processo em 4 etapas.
+- **[Painel de Operações](https://progmatios23.github.io/demo-dashboard-operacoes/)**. 4 indicadores, gráfico em canvas, busca, filtro, ordenação e CSV; dados mock.
+- **[Loja: Vila Café](https://progmatios23.github.io/demo-checkout-ecommerce/)**. Carrinho persistente, frete grátis acima de R$ 120 e checkout simulado.
+- **[API de webhook assinado](https://github.com/progmatios23/demo-api-automacao)**. HMAC, janela de 5 minutos, deduplicação por `event_id` e resposta 202 sem segurar o request. `FastAPI` — 6 testes
 
-- **[Landing page — Clínica Horizonte](https://progmatios23.github.io/demo-landing-clinica/)**:
-  captação com formulário validado, máscara de WhatsApp, FAQ e layout de 360 px a 1440 px.
-- **[Site institucional — Ferraz Arquitetura](https://progmatios23.github.io/demo-site-institucional/)**:
-  layout editorial, tema claro/escuro persistido e menu mobile acessível.
-- **[Painel de Operações](https://progmatios23.github.io/demo-dashboard-operacoes/)**:
-  4 indicadores, gráfico em canvas, busca, filtro, ordenação e exportação CSV.
-- **[Loja demo — Vila Café](https://progmatios23.github.io/demo-checkout-ecommerce/)**:
-  catálogo, carrinho persistente, frete grátis e checkout simulado.
-- **[API + automação — webhook assinado](https://github.com/progmatios23/demo-api-automacao)**:
-  recebe evento com HMAC, valida janela de tempo, evita duplicidade e responde 202.
+<img src="./imgs/divider.svg" alt="" width="100%">
 
-**Stack** — Python (FastAPI, httpx, pytest), JavaScript/TypeScript, HTML/CSS,
-PostgreSQL/SQLite, Docker e GitHub Actions. Se o projeto já existe em outra stack,
-adapto o que está lá em vez de reescrever.
+## Como trabalho
 
-**Como contratar** — abra uma issue em qualquer repositório com objetivo, fluxo
-atual, acessos que você pode fornecer e prazo desejado. Respondo com escopo em
-etapas numeradas, o que não está incluso, como testo e o prazo em dias úteis. Não
-começo sem acesso de teste e escopo aprovado. Repositório privado e dados de
-cliente ficam fora do GitHub público.
+1. **Escopo escrito.** Leio o fluxo atual e devolvo proposta com etapas numeradas, o que não está incluso, critério de teste e prazo em dias úteis.
+2. **Acesso de teste.** Conta sandbox ou amostra dos dados. Sem isso, entrego com mock e a validação real fica com você.
+3. **Entrega verificável.** Branch ou staging com README, suíte de teste e checklist do que foi conferido em 360 px, desktop e log.
+4. **Handoff.** Código, variáveis documentadas, deploy e repasse curto. Dados de cliente e repositório privado ficam fora do GitHub público.
 
-<p><img src="./imgs/headings/contact.svg" alt="05 Connect" width="200" height="44"></p>
-Add Me>  " ejog710kj "|usario discord -
+## Stack
 
-<p>
-  <a href="https://github.com/progmatios23"><img src="./imgs/icons/icon-git.svg" alt="GitHub: @progmatios23" title="GitHub: @progmatios23" width="60" height="60"></a>
-</p>
+- **Web:** HTML5, CSS3, JavaScript e TypeScript; sem framework quando a página não pede.
+- **Back-end:** Python (FastAPI, httpx, pytest), Node.
+- **Dados:** PostgreSQL, SQLite.
+- **Integrações:** OAuth2, HMAC SHA-256, webhook com retry e idempotência, WhatsApp Cloud API, Mercado Livre, Shopee, Telegram, Google Sheets/Calendar, n8n.
+- **Infra:** Docker, GitHub Actions, GitHub Pages.
 
-```text
- progmatios23@ntoskrnl ~ % exit
- logout
- Saving ring0 session... completed.
+<img src="./imgs/divider.svg" alt="" width="100%">
 
- [Process completed]▌
-```
+## Contato
+
+Abra uma issue com quatro linhas: objetivo, fluxo atual, acessos que você pode fornecer e prazo desejado. Devolvo escopo em etapas, o que não está incluso, como testo e o prazo em dias úteis. Issue é o canal — fica registrado e você acompanha o histórico. Não começo sem acesso de teste e escopo aprovado.
+
+**[Abrir issue de orçamento](https://github.com/progmatios23/webhook-toolkit/issues/new?title=Or%C3%A7amento&body=Objetivo%3A%0A%0AFluxo%20atual%3A%0A%0AAcessos%20que%20posso%20fornecer%3A%0A%0APrazo%20desejado%3A%0A)**
+
+<img src="./imgs/divider.svg" alt="" width="100%">
+
+## Kernel e engenharia reversa
+
+Também trabalho com kernel Windows e análise binária. Os projetos públicos:
+
+- **[NEWKM](https://github.com/progmatios23/NEWKM)** — driver WDM/KMDF com mapeamento manual via kdmapper, manipulação de PTE e CR3, call stack spoofing.
+- **[street-decrepytor](https://github.com/progmatios23/street-decrepytor)** — debugger e dumper de processo em Rust/Python, emulação Unicorn e disassembly.
+- **[lfi-traversal-lab](https://github.com/progmatios23/lfi-traversal-lab)** — estudo de LFI e path traversal, com canonicalização como defesa.
+- **[oh-my-pi-rs](https://github.com/progmatios23/oh-my-pi-rs)** — binário estático em Rust, sem runtime Node.
+
+Ferramentas: C, C++20, Rust, x86_64 ASM, IDA Pro, x64dbg e Ghidra.
