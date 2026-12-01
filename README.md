@@ -51,7 +51,7 @@ HMAC SHA-256, janela contra replay, idempotência em SQLite e retry com backoff.
 - **[Site institucional: Ferraz Arquitetura](https://progmatios23.github.io/demo-site-institucional/)**. Tema claro/escuro persistido, menu mobile acessível e processo em 4 etapas.
 - **[Painel de Operações](https://progmatios23.github.io/demo-dashboard-operacoes/)**. 4 indicadores, gráfico em canvas, busca, filtro, ordenação e CSV; dados mock.
 - **[Loja: Vila Café](https://progmatios23.github.io/demo-checkout-ecommerce/)**. Carrinho persistente, frete grátis acima de R$ 120 e checkout simulado.
-- **[API de webhook assinado](https://github.com/progmatios23/demo-api-automacao)**. HMAC, janela de 5 minutos, deduplicação por `event_id` e resposta 202 sem segurar o request. `FastAPI` — 6 testes
+- **[API de webhook assinado](https://github.com/progmatios23/demo-api-automacao)**. HMAC, janela de 5 minutos, deduplicação por `event_id` e resposta 202 sem segurar o request. `FastAPI` com suíte que roda sem token.
 
 <img src="./imgs/divider.svg" alt="" width="100%">
 
