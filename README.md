@@ -20,6 +20,8 @@
  | PTE Manipulation, Hypervisor Interfaces, Process Internals, Reverse         |
  | Engineering, and High-Throughput Native Systems in C, C++ and Rust.         |
  |                                                                             |
+ | Delivery: kernel/RE work and also web, integrations and automation.         |
+ |                                                                             |
  | "Ring 0 over Ring 3. Native performance over abstractions."                 |
  | -@progmatios23                                                              |
  |                                                                             |
@@ -66,7 +68,54 @@
   * Performance engineering in modern Rust and C++20 with zero-allocation models.
   * Network transport, socket multiplexing, and TLS fingerprint replication (BoringSSL, JA3/JA4).
 
-<p><img src="./imgs/headings/contact.svg" alt="04 Connect" width="200" height="44"></p>
+<p><img src="./imgs/headings/freelance.svg" alt="04 Freelance" width="240" height="44"></p>
+
+Além de kernel e engenharia reversa, atendo demanda de web e automação: landing
+page que precisa converter, site institucional, painel interno e integração entre
+sistemas que hoje são copiados à mão.
+
+**O que entrego**
+
+| Frente | Entrega | Como verifico |
+| :--- | :--- | :--- |
+| Sites e landing pages | HTML/CSS responsivo, formulário com validação, SEO on-page, deploy estático | 360 px e 1440 px, navegação por teclado, Lighthouse |
+| Automação | CLI ou script que substitui a planilha manual, com log e `--dry-run` | execução em cópia dos dados, diff antes/depois |
+| Integrações | OAuth2, webhook assinado, fila com retry, WhatsApp, Telegram, Google Sheets | `pytest` com mock: a suíte roda sem token |
+| APIs e painéis | FastAPI, banco, endpoints documentados, painel de operação | contrato OpenAPI e teste de carga curto |
+
+**Integrações com código público**
+
+| Repositório | Integração | O que está implementado |
+| :--- | :--- | :--- |
+| **[integration-mercado-livre](https://github.com/progmatios23/integration-mercado-livre)** | Mercado Livre | OAuth2 code + refresh, sync de preço/estoque por SKU, webhook FastAPI, 26 testes com `respx` |
+| **[chatbot-whatsapp-cloud](https://github.com/progmatios23/chatbot-whatsapp-cloud)** | WhatsApp Cloud API | `hub.challenge`, HMAC do corpo bruto, roteador de mensagens, fila JSONL com retry, 26 testes |
+| **[integration-telegram-sheets](https://github.com/progmatios23/integration-telegram-sheets)** | Telegram + Google Sheets | bot em polling ou webhook, parsing de pedido, append via service account, 36 testes |
+| **[webhook-toolkit](https://github.com/progmatios23/webhook-toolkit)** | Base para qualquer webhook | HMAC SHA-256, janela de tempo, idempotência SQLite, backoff, helpers FastAPI/Flask, 43 testes |
+
+**Demos de web**
+
+- **[Landing page — Clínica Horizonte](https://progmatios23.github.io/demo-landing-clinica/)**:
+  captação com formulário validado, máscara de WhatsApp, FAQ e layout de 360 px a 1440 px.
+- **[Site institucional — Ferraz Arquitetura](https://progmatios23.github.io/demo-site-institucional/)**:
+  layout editorial, tema claro/escuro persistido e menu mobile acessível.
+- **[Painel de Operações](https://progmatios23.github.io/demo-dashboard-operacoes/)**:
+  4 indicadores, gráfico em canvas, busca, filtro, ordenação e exportação CSV.
+- **[Loja demo — Vila Café](https://progmatios23.github.io/demo-checkout-ecommerce/)**:
+  catálogo, carrinho persistente, frete grátis e checkout simulado.
+- **[API + automação — webhook assinado](https://github.com/progmatios23/demo-api-automacao)**:
+  recebe evento com HMAC, valida janela de tempo, evita duplicidade e responde 202.
+
+**Stack** — Python (FastAPI, httpx, pytest), JavaScript/TypeScript, HTML/CSS,
+PostgreSQL/SQLite, Docker e GitHub Actions. Se o projeto já existe em outra stack,
+adapto o que está lá em vez de reescrever.
+
+**Como contratar** — abra uma issue em qualquer repositório com objetivo, fluxo
+atual, acessos que você pode fornecer e prazo desejado. Respondo com escopo em
+etapas numeradas, o que não está incluso, como testo e o prazo em dias úteis. Não
+começo sem acesso de teste e escopo aprovado. Repositório privado e dados de
+cliente ficam fora do GitHub público.
+
+<p><img src="./imgs/headings/contact.svg" alt="05 Connect" width="200" height="44"></p>
 Add Me>  " ejog710kj "|usario discord -
 
 <p>
