@@ -88,9 +88,16 @@ sistemas que hoje são copiados à mão.
 | Repositório | Integração | O que está implementado |
 | :--- | :--- | :--- |
 | **[integration-mercado-livre](https://github.com/progmatios23/integration-mercado-livre)** | Mercado Livre | OAuth2 code + refresh, sync de preço/estoque por SKU, webhook FastAPI, 26 testes com `respx` |
+| **[integration-shopee](https://github.com/progmatios23/integration-shopee)** | Shopee Open Platform | assinatura HMAC da API v2, refresh de access token em 4h, preço/estoque por SKU, push de pedido com deduplicação, 73 testes |
 | **[chatbot-whatsapp-cloud](https://github.com/progmatios23/chatbot-whatsapp-cloud)** | WhatsApp Cloud API | `hub.challenge`, HMAC do corpo bruto, roteador de mensagens, fila JSONL com retry, 26 testes |
 | **[integration-telegram-sheets](https://github.com/progmatios23/integration-telegram-sheets)** | Telegram + Google Sheets | bot em polling ou webhook, parsing de pedido, append via service account, 36 testes |
+| **[automation-n8n-flows](https://github.com/progmatios23/automation-n8n-flows)** | n8n + WhatsApp/Sheets/CRM | três workflows importáveis (lead, pedido pago, relatório diário), validador que barra nó órfão e credencial embutida, 80 testes |
+| **[booking-platform](https://github.com/progmatios23/booking-platform)** | Agenda + Google Calendar | grade de slots por fuso, conflito em SQL atômico, cancelamento, OAuth2 com mock, ICS RFC 5545, 71 testes |
 | **[webhook-toolkit](https://github.com/progmatios23/webhook-toolkit)** | Base para qualquer webhook | HMAC SHA-256, janela de tempo, idempotência SQLite, backoff, helpers FastAPI/Flask, 43 testes |
+
+Nestes sete repositórios o `pytest` roda sem credencial: HMAC, OAuth2, refresh de
+token e webhook estão implementados com mock e cada README diz qual parte exige
+token real para funcionar.
 
 **Demos de web**
 
